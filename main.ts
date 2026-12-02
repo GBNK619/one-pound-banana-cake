@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const recipe = `One Pound Banana Cake
@@ -13,4 +13,9 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "output";
 mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
 writeFileSync(outPath, recipe, "utf8");
+const readBack = readFileSync(outPath, "utf8");
+if (readBack !== recipe) {
+  throw new Error("Read-back validation failed: entry.txt differs from the recipe text");
+}
 console.log(`Wrote ${recipe.length} characters to ${outPath}`);
+console.log("Read-back validation passed: entry.txt is byte-identical to the recipe text");
